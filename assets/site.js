@@ -1,6 +1,6 @@
 /* RecruitSaaS site script. Edit the two settings below, nothing else needs changing. */
 var RS_CONFIG = {
-  // PLACEHOLDER: the URL your forms post to (n8n webhook, Zapier catch hook, Google Apps Script web app or Formspree).
+  // The Google Apps Script web app URL (ends in /exec) that writes form entries to the RecruitSaaS website leads sheet.
   FORM_ENDPOINT: "",
   // PLACEHOLDER: your public booking page (Calendly, Cal.com or Google appointment schedule), for example https://calendly.com/yourname/15min
   BOOKING_URL: ""
@@ -47,7 +47,7 @@ var RS_CONFIG = {
       }
       var btn = f.querySelector('button[type="submit"]');
       if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
-      fetch(RS_CONFIG.FORM_ENDPOINT, { method: "POST", body: new FormData(f), mode: "no-cors" })
+      fetch(RS_CONFIG.FORM_ENDPOINT, { method: "POST", body: new URLSearchParams(new FormData(f)), mode: "no-cors" })
         .then(function () {
           var role = (f.querySelector('[name="role"]') || {}).value || "";
           var next = f.getAttribute("data-next") || "/thank-you/";
