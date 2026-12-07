@@ -2,8 +2,8 @@
 var RS_CONFIG = {
   // The Google Apps Script web app URL (ends in /exec) that writes form entries to the RecruitSaaS website leads sheet.
   FORM_ENDPOINT: "https://script.google.com/macros/s/AKfycbwiDKcrlaVVMJVjvz_SzJJnzh7BlhkKTFXnZ91OxIbsqQlctQ1pxvzGCERQHPHReV1Q/exec",
-  // PLACEHOLDER: your public booking page (Calendly, Cal.com or Google appointment schedule), for example https://calendly.com/yourname/15min
-  BOOKING_URL: ""
+  // The public Calendly page for the 15-minute hiring call.
+  BOOKING_URL: "https://calendly.com/harrish-g-recruitsaas-4tl1/30min"
 };
 
 (function () {
